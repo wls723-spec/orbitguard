@@ -1,0 +1,69 @@
+{
+  "project": "OrbitGuard",
+  "hackathon": "Stellar Hacks: Full Orbit (DoraHacks)",
+  "network": "testnet",
+  "rpc": "https://soroban-testnet.stellar.org",
+  "explorer": "https://stellar.expert/explorer/testnet",
+  "contract": "CAHPNSI6KJWHQB6YHBBLFAZ2RGF4P4YSXKJBT4TPV5N5TQ7YA4AYKM6F",
+  "wasm_hash": "4398877485adda43822cd59cba7f395e57675c56805b6a2ae6ce750c4dfa6f59",
+  "wasm_sha256_local_build": "4398877485adda43822cd59cba7f395e57675c56805b6a2ae6ce750c4dfa6f59",
+  "token": {
+    "symbol": "XLM",
+    "sac": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC"
+  },
+  "accounts": {
+    "owner": "GCDX2QP6OJNJJAOFGM36IDRPLCMLUJ3TB25WCBRG7YZJLMET5ZMJ6WWU",
+    "agent": "GDKXCXWXMWBPU4TDZSUKMYJNS6YZ5YZJGEXDO4ICFVO5O6KO5V3YDQ4D",
+    "vendor_a": "GAJFUEQFR5NPQZXQLJD6IS5LF66IAPNPFDTBMOIY5HCB2M7Q7BTIVSAP",
+    "vendor_b": "GDEBCHXKAGD266VN2SMPT37IR3STKF6FEKOZB7BQWCSYVOTPJ4IJ477O"
+  },
+  "transactions": [
+    { "step": "upload wasm", "tx": "a4031c6ef3c8bb4c6cd78be3fb3ee2e436c24d0051501e3b7047b4dcaced277c" },
+    { "step": "deploy + constructor (per_tx 10 XLM, daily 25 XLM)", "tx": "aa0e7bddf08b6017801598150e21d5226774b51782171dde493c34667873baeb" },
+    { "step": "deposit 100 XLM", "tx": "a30c5eb47721d1ced97a890ed9aea3ce9214376fa24eb10b9152aa95ea77cfcb" },
+    { "step": "set_allowed(vendor A, true)", "tx": "492e4c7a1fe2ed414ffe35979bc85b727e46f1ebc597bc1931006bc45af61236" },
+    { "step": "set_allowed(vendor B, true)", "tx": "ce72ebcb11e8ee228ce3f7822b05b33a712d64b1292859a02d6916d5e18685a9" },
+    { "step": "spend #1: 5 XLM -> vendor A (api-credits-1042)", "tx": "d6cc24ee653b42bc79b69bf211cef80580a75ed7cafa9cae08ac9116f9fd150a" },
+    { "step": "spend #2: 4 XLM -> vendor B (price-oracle-batch-7)", "tx": "47bdc9696b18fac32efa1ea3b52a096616d9b8d530267f7e60a9f50e57fc9e3b" },
+    { "step": "spend #3: 10 XLM -> vendor A (batch-inference-88)", "tx": "b5f97059fe14be4a4bb9c6ad67c477ba49af94d79a7c26080a3dc52c7a3b6655" },
+    { "step": "spend #4: 6 XLM -> vendor B (oracle-feed-topup) — reaches 25 XLM daily cap", "tx": "bb3d635358f6076b09f1c73db9194bf5d0f9881347e6d65683d3c3cdb6a86b6a" },
+    { "step": "set_paused(true)", "tx": "25288892ee2113e528f2b8b3f730da542967790de9b471bd4b956a5b9b64857b" },
+    { "step": "set_paused(false)", "tx": "18a86458b2f2ee401d00068309ce654989a768ab86382e8bc9a738db22e35d81" },
+    { "step": "set_policy(per_tx 50 XLM, daily 200 XLM)", "tx": "543cdb10b7f7b6af45ecaf81578875a23e9f16b6ec5f79659489fc30830eb3bd" },
+    { "step": "spend #5 via OrbitGuard CLI: 1.5 XLM -> vendor B (cli-smoke-test)", "tx": "b9463d3ceda076478a4da39181c907fac4a8bc3b2e078ae4077ddd97c65c96d4" }
+  ],
+  "rejected_in_simulation": [
+    { "attempt": "spend 11 XLM -> vendor A", "error": 8, "name": "ExceedsPerTxLimit", "context": "per_tx_limit was 10 XLM" },
+    { "attempt": "spend 1 XLM -> unknown address", "error": 7, "name": "RecipientNotAllowed", "context": "never allowlisted" },
+    { "attempt": "spend 10 XLM -> vendor A", "error": 9, "name": "ExceedsDailyLimit", "context": "19 XLM of 25 XLM already spent that UTC day" },
+    { "attempt": "spend 1 XLM -> vendor A", "error": 9, "name": "ExceedsDailyLimit", "context": "daily cap already reached" },
+    { "attempt": "spend 1 XLM while paused", "error": 5, "name": "Paused", "context": "owner had called set_paused(true)" }
+  ],
+  "final_state_at_capture": {
+    "per_tx_limit_xlm": "50",
+    "daily_limit_xlm": "200",
+    "spent_today_xlm": "26.5",
+    "remaining_today_xlm": "173.5",
+    "total_spent_xlm": "26.5",
+    "vault_balance_xlm": "73.5",
+    "receipts": 5,
+    "paused": false,
+    "expires_at": 0
+  },
+  "e2e_script_run": {
+    "script": "scripts/e2e-testnet.sh",
+    "contract": "CDV6PJ5NH3QDH534IDRUMVMALQD6ESY3KGJAFZS2EM7BSUU4ZSSBRCMO",
+    "result": "E2E OK",
+    "transactions": [
+      "52a4de5d94c262d5c77c59af086f92c4b0efb14afc763c0ee94b22bfcfc46f77",
+      "9cf0f12fefded6df8511bc64e9cac0df567b39cdaaab34534fdd3a2d945bd527",
+      "33560b5e45d30faf0c49b65564f59386246a9bcb8cbbda603ceb12c949e265b3",
+      "6deed6ecec547b719fe3534651cdc634334940b557b209150eb9c98e89ead165",
+      "3384753f69ef17851f7b3306f8fba7effabc9fac27ec5696afb516029f9a4e54",
+      "86a68d33ec9b80825e8add0fd04bab4dac6d60be47c590c78a39d5e8c0a82c39",
+      "3d302abab4ecdbf51e94d2eefc8864e03dc162c93211e950fcf67f86a05c77e3",
+      "0dafb8e162aa1de8dde151a58e14bb696141b69519c14ed0c93ae8d5e8c7e788",
+      "202442e00e20d6c1250a9671ed2fdbcdf41cc675f9d33dfbb1f50a9d14895636"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "name": "orbitguard",
+  "version": "0.1.0",
+  "description": "OrbitGuard CLI, SDK and MCP server — policy-guarded XLM spending for AI agents on Stellar",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "orbitguard": "src/cli.mjs"
+  },
+  "exports": {
+    ".": "./src/vault.mjs"
+  },
+  "files": [
+    "src"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "mcp": "node src/mcp-server.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "@stellar/stellar-sdk": "^17.5.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

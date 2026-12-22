@@ -1,0 +1,16 @@
+{
+  "name": "orbitguard",
+  "version": "0.1.0",
+  "private": true,
+  "description": "OrbitGuard — on-chain spending policy vault for AI agents on Stellar",
+  "license": "MIT",
+  "scripts": {
+    "install:all": "npm --prefix cli install && npm --prefix web install",
+    "test": "npm --prefix cli test",
+    "cli": "node cli/src/cli.mjs",
+    "mcp": "node cli/src/mcp-server.mjs",
+    "web:dev": "npm --prefix web run dev",
+    "web:build": "npm --prefix web run build",
+    "web:start": "npm --prefix web run start"
+  }
+}
