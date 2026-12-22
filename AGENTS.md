@@ -8,6 +8,7 @@ OrbitGuard is a **Soroban spending-policy vault for AI agents on Stellar testnet
 The owner funds the vault and sets limits; the agent spends inside them through a CLI or an MCP
 server; the contract enforces the policy on-chain.
 
+- Live demo: https://orbitguard-app.vercel.app
 - Contract (testnet): `CAHPNSI6KJWHQB6YHBBLFAZ2RGF4P4YSXKJBT4TPV5N5TQ7YA4AYKM6F`
 - Explorer: https://stellar.expert/explorer/testnet/contract/CAHPNSI6KJWHQB6YHBBLFAZ2RGF4P4YSXKJBT4TPV5N5TQ7YA4AYKM6F
 - WASM hash: `4398877485adda43822cd59cba7f395e57675c56805b6a2ae6ce750c4dfa6f59`

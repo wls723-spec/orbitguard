@@ -6,7 +6,7 @@ A Soroban spending-policy vault for AI agents on Stellar. The owner funds the va
 
 Built for **Stellar Hacks: Full Orbit** (DoraHacks, December 2026) — theme: “Anything on Stellar”, ai agents / payments / Soroban.
 
-- **Live demo:** _(filled in below once deployed)_
+- **Live demo:** https://orbitguard-app.vercel.app
 - **Contract (testnet):** `CAHPNSI6KJWHQB6YHBBLFAZ2RGF4P4YSXKJBT4TPV5N5TQ7YA4AYKM6F` — [Stellar Expert](https://stellar.expert/explorer/testnet/contract/CAHPNSI6KJWHQB6YHBBLFAZ2RGF4P4YSXKJBT4TPV5N5TQ7YA4AYKM6F)
 - **WASM hash:** `4398877485adda43822cd59cba7f395e57675c56805b6a2ae6ce750c4dfa6f59` (= `sha256` of a fresh reproducible build — see [Verifying the bytecode](#verifying-the-bytecode))
 - **License:** MIT
